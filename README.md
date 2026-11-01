@@ -40,4 +40,4 @@ mini-secops-pipeline/
 ​Security Scan Phase: Trivy scans my-app:latest against updated vulnerability databases and generates a comprehensive analysis table directly inside the Action workflow logs.
 
 ​👤 Author
-​Hamza Fouad - DevSecOps / Cloud Security Enthusiast
+​  Hamza Fouad - DevSecOps / Cloud Security Enthusiast
