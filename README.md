@@ -14,7 +14,7 @@ graph TD
     D --> E[Build Docker Image]
     E --> F[Run Trivy Security Scan]
     F -->|Critical/High Vulnerabilities Checked| G[Pipeline Passed / Summary Generated]
-
+    
 Key Features
 ​Continuous Integration (CI): Automates the container building process on every commit or pull request to main/master branches.
 ​Automated Security Scanning (SecOps): Integrates Trivy to perform vulnerability scanning on the built Docker image before deployment.
