@@ -11,7 +11,6 @@ A fully automated DevSecOps CI/CD pipeline that builds, packages, and scans a co
 
 ## 📌 Project Architecture & Workflow
 
-```mermaid
 graph TD
     A[Code Push / Pull Request] --> B[GitHub Actions Triggered]
     B --> C[Checkout Repository Code]
@@ -22,7 +21,7 @@ graph TD
     G -->|Detected| H[Flag & Report in Action Logs]
     G -->|Clean| I[Pipeline Passed / Summary Generated]
 ---
-
+```
 ## ✨ Key Features
 
 - Automated Continuous Integration (CI): Automatically triggers the container build process on every push or pull_request to the main/master branch.
