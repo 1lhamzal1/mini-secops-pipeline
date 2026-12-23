@@ -1,4 +1,4 @@
-[README (2).md](https://github.com/user-attachments/files/36783454/README.2.md)
+
 # 🛡 Mini DevSecOps CI/CD Pipeline
 
 ![CI/CD](https://img.shields.io/badge/CI%2FCD-GitHub%20Actions-2088FF?style=for-the-badge&logo=github-actions&logoColor=white)
@@ -83,7 +83,7 @@ docker build -t my-app:latest .
 docker run --rm -p 5000:5000 my-app:latest
 ```
 
----
+
 
 ## Security Evolution (CI/CD Journey)
 
@@ -98,3 +98,10 @@ This repository showcases an iterative DevSecOps workflow — evolving from pass
 - SAST (Bandit): Scans Python source code inside GitHub Actions before building the container image (`bandit -r . -ll -x ./.venv,./venv`).
 - Container Hardening (Dockerfile): Uses `python:3.12-slim`, applies OS package upgrades (`apt-get upgrade -y --no-install-recommends`), cleans up `apt` lists, and drops privileges to a non-root user (`appuser`).
 - Image Vulnerability Gate (Trivy): Enforces `exit-code: '1'` with `ignore-unfixed: true` and `severity: 'CRITICAL,HIGH'` to block vulnerable images from passing CI.
+
+---
+
+## 👨‍💻 Author
+
+Hamza Fouad — *DevSecOps & Cloud Security Enthusiast*  
+[![GitHub](https://img.shields.io/badge/GitHub-1lhamzal1-181717?style=flat-square&logo=github)](https://github.com/1lhamzal1)
