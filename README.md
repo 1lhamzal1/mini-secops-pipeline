@@ -11,6 +11,7 @@ A fully automated DevSecOps CI/CD pipeline that builds, packages, and scans a co
 
 ## 📌 Project Architecture & Workflow
 
+```mermaid
 graph TD
     A[Code Push / Pull Request] --> B[GitHub Actions Triggered]
     B --> C[Checkout Repository Code]
