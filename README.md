@@ -1,3 +1,4 @@
+[Uploading Mini DevSecOps CI_CD Pipeline README.md…]()
 # 🛡️ Mini DevSecOps CI/CD Pipeline
 
 ![CI/CD](https://img.shields.io/badge/CI%2FCD-GitHub%20Actions-2088FF?style=for-the-badge&logo=github-actions&logoColor=white)
@@ -11,14 +12,20 @@ A fully automated **DevSecOps CI/CD pipeline** that builds, packages, and scans 
 
 ## 📌 Project Architecture & Workflow
 
-1. Developer pushes code or opens a pull request on `main`/`master`.
-2. **GitHub Actions** checks out the repository and sets up **Docker Buildx**.
-3. The workflow builds the container image (`my-app:latest`).
-4. **Trivy** scans the image against up-to-date vulnerability databases.
-5. Results are filtered for `CRITICAL` and `HIGH` severities and printed in the workflow logs.
+```mermaid
+graph TD
+    A[Code Push / Pull Request] --> B[GitHub Actions Triggered]
+    B --> C[Checkout Repository Code]
+    C --> D[Set up Docker Buildx]
+    D --> E[Build Docker Image]
+    E --> F[Run Trivy Security Scan]
+    F --> G{CRITICAL / HIGH Vulnerabilities?}
+    G -->|Detected| H[Flag & Report in Action Logs]
+    G -->|Clean| I[Pipeline Passed / Summary Generated]
+```
 
 ---
-```
+
 ## ✨ Key Features
 
 - **Automated Continuous Integration (CI):** Automatically triggers the container build process on every `push` or `pull_request` to the `main`/`master` branch.
@@ -49,22 +56,24 @@ mini-secops-pipeline/
 ├── app.py                  # Sample Python application
 ├── Dockerfile              # Container build configuration
 └── README.md               # Project documentation
+```
 
-⚙️ How It Works
+---
 
-    1.
+## ⚙️ How It Works
 
-    Build Phase: The GitHub Actions runner initializes Docker Buildx and builds the application image tagged as my-app:latest with local loading enabled (load: true).
-    2.
+1. **Build Phase:** The GitHub Actions runner initializes **Docker Buildx** and builds the application image tagged as `my-app:latest` with local loading enabled (`load: true`).
+2. **Security Scan Phase:** **Trivy** scans `my-app:latest` against updated CVE/vulnerability databases, filters results for `CRITICAL` and `HIGH` severities, and outputs a comprehensive analysis table inside the workflow logs.
 
-    Security Scan Phase: Trivy scans my-app:latest against updated CVE/vulnerability databases, filters results for CRITICAL and HIGH severities, and outputs a comprehensive analysis table inside the workflow logs.
+---
 
-🚀 Getting Started Locally
+## 🚀 Getting Started Locally
 
 To run and test the containerized application on your local machine:
 
+```bash
 # 1. Clone the repository
-git clone [https://github.com/1lhamzal1/mini-secops-pipeline.git](https://github.com/1lhamzal1/mini-secops-pipeline.git)
+git clone https://github.com/1lhamzal1/mini-secops-pipeline.git
 cd mini-secops-pipeline
 
 # 2. Build the Docker image
@@ -72,9 +81,11 @@ docker build -t my-app:latest .
 
 # 3. Run the container
 docker run --rm -p 5000:5000 my-app:latest
+```
 
-docker run --rm -p 5000:5000 my-app:latest
+---
 
-👨‍💻 Author
+## 👨‍💻 Author
 
-Hamza Fouad — DevSecOps & Cloud Security Enthusiast
+**Hamza Fouad** — *DevSecOps & Cloud Security Enthusiast*  
+[![GitHub](https://img.shields.io/badge/GitHub-1lhamzal1-181717?style=flat-square&logo=github)](https://github.com/1lhamzal1)
