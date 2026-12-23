@@ -73,9 +73,7 @@ docker build -t my-app:latest .
 docker run --rm -p 5000:5000 my-app:latest
 
 
-👨‍💻 Author
-
-Hamza Fouad — DevSecOps & Cloud Security Enthusiast
+👨‍💻 Author Hamza Fouad — DevSecOps & Cloud Security Enthusiast
 
 
 
