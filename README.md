@@ -85,6 +85,15 @@ docker run --rm -p 5000:5000 my-app:latest
 
 ---
 
+
+## Security Evolution (CI/CD Journey)
+
+This repository showcases an iterative DevSecOps workflow — evolving from passive scanning to active enforcement and remediation:
+
+1. Detection: Integrated Aqua Security Trivy into GitHub Actions (ci.yml) to scan the containerized Python image and report OS/library CVEs (apt, gzip, etc.).
+2. Enforcement: Upgraded the scan step with exit-code: '1', ignore-unfixed: true, and severity: 'CRITICAL,HIGH' so the pipeline automatically fails when fixable severe vulnerabilities are detected.
+3. Remediation: Hardened the Dockerfile by switching to python:3.12-slim and applying OS package upgrades (apt-get upgrade -y --no-install-recommends), restoring the pipeline to a passing green build.
+
 ## 👨‍💻 Author
 
 **Hamza Fouad** — *DevSecOps & Cloud Security Enthusiast*  
