@@ -7,8 +7,12 @@ WORKDIR /app
 
 RUN apt-get update \
     && apt-get upgrade -y --no-install-recommends \
-    && rm -rf /var/lib/apt/lists/*
+    && rm -rf /var/lib/apt/lists/* \
+    && useradd -m -r -s /bin/false appuser
 
 COPY . .
+
+RUN chown -R appuser:appuser /app
+USER appuser
 
 CMD ["python", "app.py"]
