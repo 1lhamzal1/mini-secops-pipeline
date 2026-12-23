@@ -7,7 +7,7 @@
 
 A fully automated DevSecOps CI/CD pipeline that builds, packages, and scans a containerized Python application for security vulnerabilities using Docker, GitHub Actions, and Trivy before deployment.
 
----
+
 
 ## 📌 Project Architecture & Workflow
 ```mermaid
@@ -20,7 +20,7 @@ graph TD
     F --> G{CRITICAL / HIGH Vulnerabilities?}
     G -->|Detected| H[Flag & Report in Action Logs]
     G -->|Clean| I[Pipeline Passed / Summary Generated]
----
+
 ```
 ## ✨ Key Features
 
@@ -40,7 +40,7 @@ graph TD
 | CI/CD Orchestration | GitHub Actions |
 | Security Scanner | Trivy (Aqua Security) |
 
----
+
 
 ## 📂 Repository Structure
 
@@ -58,7 +58,6 @@ mini-secops-pipeline/
 1. Build Phase: The GitHub Actions runner initializes Docker Buildx and builds the application image tagged as my-app:latest with local loading enabled (load: true).
 2. Security Scan Phase: Trivy scans my-app:latest against updated CVE/vulnerability databases, filters results for CRITICAL and HIGH severities, and outputs a comprehensive analysis table inside the workflow logs.
 
----
 
 ## 🚀 Getting Started Locally
 
@@ -73,7 +72,7 @@ docker build -t my-app:latest .
 
 # 3. Run the container
 docker run --rm -p 5000:5000 my-app:latest
----
+
 
 ## 👨‍💻 Author
 
