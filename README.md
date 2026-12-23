@@ -1,4 +1,4 @@
-[Uploading Mini DevSecOps CI_CD Pipeline README.md…]()
+
 # 🛡️ Mini DevSecOps CI/CD Pipeline
 
 ![CI/CD](https://img.shields.io/badge/CI%2FCD-GitHub%20Actions-2088FF?style=for-the-badge&logo=github-actions&logoColor=white)
