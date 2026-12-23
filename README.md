@@ -18,7 +18,7 @@ A fully automated **DevSecOps CI/CD pipeline** that builds, packages, and scans 
 5. Results are filtered for `CRITICAL` and `HIGH` severities and printed in the workflow logs.
 
 ---
-
+```
 ## ✨ Key Features
 
 - **Automated Continuous Integration (CI):** Automatically triggers the container build process on every `push` or `pull_request` to the `main`/`master` branch.
