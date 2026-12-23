@@ -21,6 +21,7 @@ graph TD
     F --> G{CRITICAL / HIGH Vulnerabilities?}
     G -->|Detected| H[Flag & Report in Action Logs]
     G -->|Clean| I[Pipeline Passed / Summary Generated]
+    
 ✨ Key Features
 
     Automated Continuous Integration (CI): Automatically triggers the container build process on every push or pull_request to the main/master branch.
@@ -31,7 +32,9 @@ graph TD
 
     Actionable Reporting: Generates a clear, structured vulnerability summary table directly inside the GitHub Actions workflow logs.
 
-    🛠️ Tech Stack & Tools
+   
+ 🛠️ Tech Stack & Tools
+ 
 Category	Technology
 Language	Python 3.9
 Containerization	Docker (Docker Buildx)
