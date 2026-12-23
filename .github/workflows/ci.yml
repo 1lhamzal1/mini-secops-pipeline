@@ -2,9 +2,9 @@ name: CI/SecOps Pipeline
 
 on:
   push:
-    branches: [ main, master ]
+    branches: [ main ]
   pull_request:
-    branches: [ main, master ]
+    branches: [ main ]
 
 jobs:
   build-and-scan:
@@ -12,6 +12,12 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v3
+
+      - name: Run Bandit SAST scan
+        run: |
+          python -m pip install --upgrade pip
+          pip install --no-cache-dir bandit
+          bandit -r . -ll -x ./.venv,./venv
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v2
@@ -23,8 +29,7 @@ jobs:
           push: false
           load: true
           tags: my-app:latest
-          
-          
+
       - name: Run Trivy vulnerability scanner
         uses: aquasecurity/trivy-action@master
         with:
