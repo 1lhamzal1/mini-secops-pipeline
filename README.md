@@ -22,6 +22,7 @@ graph TD
     G -->|Detected| H[Flag & Report in Action Logs]
     G -->|Clean| I[Pipeline Passed / Summary Generated]
     
+;;;
 ✨ Key Features
 
     Automated Continuous Integration (CI): Automatically triggers the container build process on every push or pull_request to the main/master branch.
