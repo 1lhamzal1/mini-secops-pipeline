@@ -1,10 +1,10 @@
 # 🛡 Mini DevSecOps CI/CD Pipeline
 
-![CI/CD](https://img.shields.io/badge/CI%2FCD-GitHub%20Actions-2088FF?style=for-the-badge&logo=github-actions&logoColor=white)
-![Docker](https://img.shields.io/badge/Container-Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Bandit](https://img.shields.io/badge/SAST-Bandit-FF5722?style=for-the-badge&logo=python&logoColor=white)
-![Trivy](https://img.shields.io/badge/Security-Trivy-1904DA?style=for-the-badge&logo=aquasecurity&logoColor=white)
+![CI/CD](https://img.shields.io/badge/CI%2FCD-GitHub%20Actions-2088FF?style=flat-square&logo=github-actions&logoColor=white)
+![Docker](https://img.shields.io/badge/Container-Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white)
+![Bandit](https://img.shields.io/badge/SAST-Bandit-FF5722?style=flat-square&logo=python&logoColor=white)
+![Trivy](https://img.shields.io/badge/Security-Trivy-1904DA?style=flat-square&logo=aquasecurity&logoColor=white)
 
 A fully automated DevSecOps CI/CD pipeline that builds, packages, and scans a containerized Python application for security vulnerabilities using Docker, GitHub Actions, Bandit, and Trivy before deployment.
 
@@ -13,18 +13,18 @@ A fully automated DevSecOps CI/CD pipeline that builds, packages, and scans a co
 ## 📌 Project Architecture & Workflow
 
 ```mermaid
-graph TD
+flowchart TD
     A[Code Push / Pull Request] --> B[GitHub Actions Triggered]
     B --> C[Checkout Repository Code]
     C --> D[Run Bandit SAST Scan]
     D --> E{SAST Issues Found?}
-    E -->|Yes - Exit 1| F[Block Pipeline & Report Logs]
-    E -->|Clean| G[Set up Docker Buildx]
-    G --> H[Build Hardened Docker Image - appuser]
+    E -->|Yes - Exit 1| F1[Block Pipeline & Report SAST Logs]
+    E -->|No| G[Set up Docker Buildx]
+    G --> H[Build Hardened Image - appuser]
     H --> I[Run Trivy Security Scan]
-    I --> J{CRITICAL / HIGH Vulnerabilities?}
-    J -->|Detected - Exit 1| F
-    J -->|Clean| K[Pipeline Passed / Summary Generated]
+    I --> J{CRITICAL / HIGH CVEs?}
+    J -->|Yes - Exit 1| F2[Block Pipeline & Report Trivy Logs]
+    J -->|No| K[Pipeline Passed / Summary Generated]
 ```
 
 ---
