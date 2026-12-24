@@ -5,6 +5,7 @@
 ![Docker](https://img.shields.io/badge/Container-Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3.9-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![Trivy](https://img.shields.io/badge/Security-Trivy-1904DA?style=for-the-badge&logo=aquasecurity&logoColor=white)
+![Bandit](https://img.shields.io/badge/SAST-Bandit-FF5722?style=for-the-badge&logo=python&logoColor=white)
 
 A fully automated DevSecOps CI/CD pipeline that builds, packages, and scans a containerized Python application for security vulnerabilities using Docker, GitHub Actions, and Trivy before deployment.
 
